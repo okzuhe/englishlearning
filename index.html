@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#1a1a2e">
+  <title>English Buddy</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon-192.svg">
+  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <h1 id="page-title">English Buddy</h1>
+    <button id="new-chat-btn" class="icon-btn" title="New Chat">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12h14"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Chat Page -->
+  <main id="page-chat" class="page active">
+    <div class="chat-messages" id="chat-messages">
+      <div class="welcome-msg">
+        <div class="welcome-icon">💬</div>
+        <h2>Start chatting in English!</h2>
+        <p>Type anything and practice your English. I'll help you improve.</p>
+        <div class="mode-selector">
+          <button class="mode-btn active" data-mode="chat">Free Chat</button>
+          <button class="mode-btn" data-mode="correction">Correction Mode</button>
+          <button class="mode-btn" data-mode="scenario">Scenario</button>
+        </div>
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <textarea id="chat-input" placeholder="Type your message..." rows="1"></textarea>
+      <button id="send-btn" class="send-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <!-- Scenarios Page -->
+  <main id="page-scenarios" class="page">
+    <div class="scenarios-list" id="scenarios-list"></div>
+    <button id="add-scenario-btn" class="fab">+</button>
+  </main>
+
+  <!-- Vocabulary Page -->
+  <main id="page-vocab" class="page">
+    <div class="vocab-tabs">
+      <button class="vocab-tab active" data-tab="all">All Words</button>
+      <button class="vocab-tab" data-tab="review">Review</button>
+    </div>
+    <div id="vocab-all" class="vocab-content active">
+      <div class="vocab-list" id="vocab-list"></div>
+      <div class="empty-state" id="vocab-empty">
+        <div class="empty-icon">📖</div>
+        <p>No words saved yet. Long-press any AI message to save words.</p>
+      </div>
+    </div>
+    <div id="vocab-review" class="vocab-content">
+      <div class="review-card" id="review-card">
+        <div class="review-word" id="review-word">-</div>
+        <div class="review-meaning hidden" id="review-meaning">-</div>
+        <button class="reveal-btn" id="reveal-btn">Tap to reveal</button>
+        <div class="review-actions hidden" id="review-actions">
+          <button class="review-btn hard" data-quality="1">Hard</button>
+          <button class="review-btn good" data-quality="3">Good</button>
+          <button class="review-btn easy" data-quality="5">Easy</button>
+        </div>
+      </div>
+      <div class="empty-state hidden" id="review-empty">
+        <div class="empty-icon">✅</div>
+        <p>No words to review right now!</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Settings Page -->
+  <main id="page-settings" class="page">
+    <div class="settings-list">
+      <div class="setting-group">
+        <h3>API Configuration</h3>
+        <div class="setting-item">
+          <label for="api-key">DeepSeek API Key</label>
+          <input type="password" id="api-key" placeholder="sk-...">
+        </div>
+        <div class="setting-item">
+          <label for="api-url">API Endpoint</label>
+          <input type="url" id="api-url" placeholder="https://api.deepseek.com/chat/completions">
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3>System Prompt</h3>
+        <div class="setting-item">
+          <label for="system-prompt">Custom System Prompt</label>
+          <textarea id="system-prompt" rows="4" placeholder="Customize how the AI behaves..."></textarea>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3>Scenarios</h3>
+        <div class="setting-item">
+          <label for="scenario-prompt">Scenario System Prompt</label>
+          <textarea id="scenario-prompt" rows="3" placeholder="Customize scenario behavior..."></textarea>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3>About</h3>
+        <div class="setting-item about-text">
+          <p>English Buddy - Your AI English Learning Companion</p>
+          <p class="version">v1.0.0</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-page="chat">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+      </svg>
+      <span>Chat</span>
+    </button>
+    <button class="nav-btn" data-page="scenarios">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+        <path d="M16 3.13a4 4 0 010 7.75"/>
+      </svg>
+      <span>Scenarios</span>
+    </button>
+    <button class="nav-btn" data-page="vocab">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+      </svg>
+      <span>Vocab</span>
+    </button>
+    <button class="nav-btn" data-page="settings">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+      </svg>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <!-- Modal for adding scenarios -->
+  <div class="modal hidden" id="scenario-modal">
+    <div class="modal-content">
+      <h3>Add Custom Scenario</h3>
+      <input type="text" id="scenario-name" placeholder="Scenario name (e.g., Job Interview)">
+      <textarea id="scenario-desc" rows="3" placeholder="Description (e.g., Practice for a software engineer interview)"></textarea>
+      <textarea id="scenario-system" rows="4" placeholder="System prompt for this scenario..."></textarea>
+      <div class="modal-actions">
+        <button class="modal-btn cancel" id="modal-cancel">Cancel</button>
+        <button class="modal-btn confirm" id="modal-confirm">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Word selection popup -->
+  <div class="word-popup hidden" id="word-popup">
+    <button id="save-word-btn">Save Word</button>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Register Service Worker for PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW registration failed:', err));
+      });
+    }
+  </script>
+</body>
+</html>
